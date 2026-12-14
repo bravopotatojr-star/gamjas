@@ -438,7 +438,8 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
 }
 .player.auto.bar-off .player-bar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 .player.auto .player-edge {
-  display: block; position: absolute; top: 0; left: 0; right: 0; height: 18px; z-index: 2;
+  /* D-239: centre strip only, so the game's own top-corner buttons (pause, map, skip...) stay tappable */
+  display: block; position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(36vw, 240px); height: 18px; z-index: 2;
   touch-action: none;
 }
 .player.auto:not(.bar-off) .player-edge { pointer-events: none; }
