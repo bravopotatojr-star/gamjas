@@ -451,3 +451,4 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
 .player.auto:not(.bar-off) .player-grab { opacity: 0; }
 .player.auto .player-stage { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .player.auto .player-bar { transition: none; } }
+.install[hidden] { display: none !important; }

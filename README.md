@@ -16,14 +16,15 @@ Every game is playable right on the page.
 |---|---|---|---|---|
 | 재의 구원자 · ASHEN SAVIOR | 정식 출시 / Released | PC · Mobile | [game_v3](https://bravopotatojr-star.github.io/ashen-savior/game_v3/) | [ashen-savior](https://github.com/bravopotatojr-star/ashen-savior) |
 | AMIGOS PARAÍSO | 정식 출시 / Released | PC · Mobile | [amigos-paraiso](https://bravopotatojr-star.github.io/amigos-paraiso/) | [amigos-paraiso](https://github.com/bravopotatojr-star/amigos-paraiso) |
-| 재의 구원자 V1 (2D) | 프로토타입 / Prototype (frozen) | PC | [game_v1](https://bravopotatojr-star.github.io/ashen-savior/game_v1/) | ashen-savior |
-| 재의 구원자 V2 (3D) | 프로토타입 / Prototype (frozen) | PC | [game_v2](https://bravopotatojr-star.github.io/ashen-savior/game_v2/) | ashen-savior |
+| 재의 구원자 V1 (2D) | 프로토타입 / Prototype (frozen) | PC · Mobile | [game_v1](https://bravopotatojr-star.github.io/ashen-savior/game_v1/) | ashen-savior |
+| 재의 구원자 V2 (3D) | 프로토타입 / Prototype (frozen) | PC · Mobile | [game_v2](https://bravopotatojr-star.github.io/ashen-savior/game_v2/) | ashen-savior |
 
 ## 사이트 / About this site
 
 - 정적 파일만 씁니다 (빌드 없음, 외부 CDN·웹폰트 없음). Static files only — no build step, no external CDNs or web fonts.
 - 한국어 / English 전환 (오른쪽 위 KO / EN, 브라우저에 기억).
 - 페이지 안 플레이어: 게임을 전체 화면 iframe으로 엽니다. 키보드·게임패드·터치가 게임으로 바로 들어가고, 닫으면 iframe을 지워 소리도 멈춥니다. 게임이 Esc·Tab을 쓰기 때문에 **나가기는 항상 보이는 ✕ 버튼**입니다. 「새 창에서 열기」·「전체 화면」 버튼도 있습니다. `#play-ashen`, `#play-amigos`, `#play-v1`, `#play-v2`로 바로 열 수 있습니다.
+- 휴대폰에서는 정식 출시 두 게임 카드에 「📲 앱으로 설치」가 나옵니다. 게임 자기 페이지를 `?install=1`로 열어 그 게임 범위로 설치 창(안드로이드)이나 「공유 → 홈 화면에 추가」 안내(iOS)를 띄웁니다 (D-238).
 - 휴대폰·좁은 화면에서는 플레이어 위 막대가 2초 뒤 위로 숨고, 게임이 `postMessage({gamjas:"pause"})`를 보내면 다시 나오며 `{gamjas:"resume"}`이면 숨습니다. 화면 맨 위를 쓸어내리거나 위쪽 작은 손잡이를 누르면 4초 동안 보입니다. PC에서는 늘 보입니다 (D-233 ④). Pages에서는 게임을 같은 출처 경로(`/ashen-savior/...`, `/amigos-paraiso/`)로 엽니다.
 - 첫 화면 로고를 처음 누르면 Gamjas 스튜디오 인트로(게임들과 같은 공용 모듈 `intro/gamjas-intro.js`)가 세션당 한 번 나옵니다. 머리줄의 스피커 버튼으로 소리를 끌 수 있습니다(기억됨).
 - 움직임 줄이기(prefers-reduced-motion) 설정을 따릅니다.

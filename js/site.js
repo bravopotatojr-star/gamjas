@@ -9,8 +9,8 @@
   var GAMES = {
     ashen:  { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v3/", ko: "재의 구원자 · ASHEN SAVIOR", en: "ASHEN SAVIOR · 재의 구원자" },
     amigos: { url: "https://bravopotatojr-star.github.io/amigos-paraiso/", ko: "AMIGOS PARAÍSO", en: "AMIGOS PARAÍSO" },
-    v1:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v1/", ko: "재의 구원자 V1 · 프로토타입", en: "Ashen Savior V1 · Prototype", desktopOnly: true },
-    v2:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v2/", ko: "재의 구원자 V2 · 프로토타입", en: "Ashen Savior V2 · Prototype", desktopOnly: true }
+    v1:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v1/", ko: "재의 구원자 V1 · 프로토타입", en: "Ashen Savior V1 · Prototype" },
+    v2:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v2/", ko: "재의 구원자 V2 · 프로토타입", en: "Ashen Savior V2 · Prototype" }
   };
   // On GitHub Pages the games share this origin, so load them by path (same origin).
   // Elsewhere use the live Pages URL. Dev: ?local=1 on a local publish-root server loads local copies.
@@ -243,6 +243,11 @@
   bar.addEventListener("focusout", function () { if (auto && !gamePaused) barTimer = setTimeout(barHide, 4000); });
   bar.addEventListener("pointerdown", function () { if (auto && !gamePaused) barShow(4000); });
 
+  // install links: on Pages open the game by same-origin path (its own app scope), keep ?install=1
+  document.querySelectorAll("[data-install]").forEach(function (a) { a.href = gameUrl(a.href); });
+  // installed already (opened as an app)? no install buttons then
+  try { if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) document.querySelectorAll("[data-install]").forEach(function (a) { a.hidden = true; }); } catch (e) {}
+
   // clicking the black stage area (around the iframe while it loads) returns focus to the game
   stage.addEventListener("mousedown", focusGame);
 
@@ -290,7 +295,9 @@
   if (Intro) {
     try { Intro.preload({ base: "intro/" }); } catch (e) {}
     if (!played) { hero.classList.add("ready"); if (hint) hint.hidden = false; }
-    hero.addEventListener("pointerdown", heroFirstTouch);
+    // D-239: "click" is a real user activation for touch too (pointerdown/touchstart are not on Android),
+    // so the intro sound is allowed to start
+    hero.addEventListener("click", heroFirstTouch);
     hero.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".wm-btn")) { e.preventDefault(); heroFirstTouch(e); } });
   }
 
