@@ -301,6 +301,54 @@
     hero.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".wm-btn")) { e.preventDefault(); heroFirstTouch(e); } });
   }
 
+  // ---- share (D-242): phone → native share sheet; PC / unsupported → copy the link + toast ----
+  var SITE = "https://bravopotatojr-star.github.io/gamjas/";
+  var SHARE = {
+    site:   { url: SITE, title: "Gamjas",
+              ko: "Gamjas — 작은 감자밭에서 만든 게임들", en: "Gamjas — games grown in a small potato patch" },
+    ashen:  { url: GAMES.ashen.url, title: "재의 구원자 · Ashen Savior",
+              ko: "기억을 잃고 재의 제단에서 깨어난 「나」. 픽셀 액션 RPG — 브라우저에서 바로 플레이", en: "Wake on an altar of ash with no memory. A pixel action RPG — play in your browser" },
+    amigos: { url: GAMES.amigos.url, title: "Amigos Paraíso",
+              ko: "1940년대 남미 항구 도시를 둘이서 누비는 탑다운 액션 — 브라우저에서 바로 플레이", en: "Roam a 1940s South American port city, solo or with a friend — play in your browser" },
+    // prototypes have no preview card of their own, so share them through the site (Gamjas card + opens the player)
+    v1:     { url: SITE + "#play-v1", title: "재의 구원자 V1 · Prototype",
+              ko: "재의 구원자 첫 2D 프로토타입 — Gamjas에서 바로 플레이", en: "The first 2D prototype of Ashen Savior — play it on Gamjas" },
+    v2:     { url: SITE + "#play-v2", title: "재의 구원자 V2 · Prototype",
+              ko: "재의 구원자 3D 프로토타입 — Gamjas에서 바로 플레이", en: "The 3D prototype of Ashen Savior — play it on Gamjas" }
+  };
+  var toastEl = document.getElementById("toast"), toastT = 0;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg; toastEl.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 2200);
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      try {
+        var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta); ta.select(); var r = document.execCommand("copy"); ta.remove();
+        if (r) ok(); else no(new Error("copy"));
+      } catch (e) { no(e); }
+    });
+  }
+  function copyLink(url) {
+    copyText(url).then(function () { toast(lang() === "ko" ? "🔗 링크 복사됨" : "🔗 Link copied"); },
+      function () { toast((lang() === "ko" ? "🔗 이 주소를 복사하세요: " : "🔗 Copy this link: ") + url); });
+  }
+  function share(id) {
+    var s = SHARE[id]; if (!s) return;
+    var data = { title: s.title, text: s[lang()], url: s.url };
+    if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+      navigator.share(data).catch(function (e) { if (!e || e.name !== "AbortError") copyLink(s.url); });
+    } else copyLink(s.url);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-share]");
+    if (b) { e.preventDefault(); share(b.getAttribute("data-share")); }
+  });
+
   // deep link: #play-ashen opens the player straight away (needs a click for sound in most browsers)
   var m = /^#play-(\w+)$/.exec(location.hash);
   if (m && GAMES[m[1]]) openGame(m[1], null);

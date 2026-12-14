@@ -453,3 +453,18 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
 .player.auto .player-stage { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .player.auto .player-bar { transition: none; } }
 .install[hidden] { display: none !important; }
+
+/* ---------- share (D-242) ---------- */
+.share-top svg { width: 17px; height: 17px; }
+.btn.share { gap: 7px; }
+.btn.share svg { width: 17px; height: 17px; flex: none; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 80;
+  translate: -50% 12px; opacity: 0; pointer-events: none;
+  max-width: min(92vw, 520px); padding: 11px 18px; border-radius: 999px;
+  background: rgba(20, 18, 16, .96); color: var(--hanji); border: 1px solid rgba(255, 138, 42, .55);
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .8); font-weight: 600; font-size: .95rem; text-align: center;
+  overflow-wrap: anywhere; transition: opacity .25s var(--ease), translate .25s var(--ease);
+}
+.toast.on { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
