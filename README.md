@@ -24,7 +24,7 @@ Every game is playable right on the page.
 - 정적 파일만 씁니다 (빌드 없음, 외부 CDN·웹폰트 없음). Static files only — no build step, no external CDNs or web fonts.
 - 한국어 / English 전환 (오른쪽 위 KO / EN, 브라우저에 기억).
 - 페이지 안 플레이어: 게임을 전체 화면 iframe으로 엽니다. 키보드·게임패드·터치가 게임으로 바로 들어가고, 닫으면 iframe을 지워 소리도 멈춥니다. 게임이 Esc·Tab을 쓰기 때문에 **나가기는 항상 보이는 ✕ 버튼**입니다. 「새 창에서 열기」·「전체 화면」 버튼도 있습니다. `#play-ashen`, `#play-amigos`, `#play-v1`, `#play-v2`로 바로 열 수 있습니다.
-- 첫 화면을 처음 누르면 Gamjas 사운드 로고가 한 번 울립니다. 머리줄의 스피커 버튼으로 끌 수 있습니다(기억됨).
+- 첫 화면 로고를 처음 누르면 Gamjas 스튜디오 인트로(게임들과 같은 공용 모듈 `intro/gamjas-intro.js`)가 세션당 한 번 나옵니다. 머리줄의 스피커 버튼으로 소리를 끌 수 있습니다(기억됨).
 - 움직임 줄이기(prefers-reduced-motion) 설정을 따릅니다.
 
 로컬에서 보기 / Run locally: 아무 정적 서버로 이 폴더를 여세요. e.g. `npx serve .`
@@ -34,10 +34,10 @@ Every game is playable right on the page.
 ```
 index.html          한 페이지 사이트
 css/site.css        스타일 (먹 · 한지 · 불씨 주황)
-js/site.js          언어 전환, 갤러리, 불씨 효과, 사운드 로고, 게임 플레이어
+js/site.js          언어 전환, 갤러리, 불씨 효과, 인트로 연결, 게임 플레이어
+intro/              Gamjas 인트로 공용 모듈 (D-228, 원본 publish/intro/ 복사)
 img/                스크린샷·로고 (WebP)
 icons/              파비콘, 앱 아이콘, 소셜 카드
-sounds/             Gamjas 사운드 로고
 fonts/              붓글씨 글꼴 일부 (OFL, 이름 바꾼 subset) + OFL.txt
 site.webmanifest
 ```

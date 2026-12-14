@@ -141,7 +141,6 @@
     if (!g) return;
     if (g.desktopOnly && touchOnly.matches) return;
     current = id; opener = from || document.activeElement;
-    if (jingle) jingle.pause(); // the sound logo never plays over a game
     document.getElementById("playerTitle").textContent = g[lang()];
     newTab.href = g.url;
     loading.hidden = false;
@@ -197,21 +196,20 @@
   // clicking the black stage area (around the iframe while it loads) returns focus to the game
   stage.addEventListener("mousedown", focusGame);
 
-  /* ---------- studio intro + sound logo (D-227, D-228) ----------
-     Browsers block autoplay, so the intro runs on the first click/tap/Enter on the hero
-     (not on its links). First visit: a quick flip-book of both games collapses into the
-     Gamjas logo, then the sound logo. Later visits and reduced motion: logo flourish only.
-     Click again to skip. Never while a game is open. A header toggle mutes it (remembered).
-     Photosafety: cross-fades inside a framed panel, at most 5 cuts a second, no white flashes. */
+  /* ---------- studio intro + sound logo (D-227, D-228, D-232) ----------
+     The intro is the shared module intro/gamjas-intro.js (same picture and sound as the
+     games). Browsers block autoplay, so it starts on the first click/tap/Enter on the hero
+     (not on its links), once per session, never while a game is open. The module picks
+     full / short (revisit within 7 days) / reduced (prefers-reduced-motion), skips on any
+     input after 250 ms and blocks page input while it runs. The header toggle mutes it. */
   var sndBtn = document.getElementById("soundBtn");
   var hero = document.getElementById("hero");
   var mark = document.getElementById("heroTitle");
-  var intro = document.getElementById("intro");
   var hint = document.getElementById("introHint");
-  var soundOn = true, played = false, seen = false, jingle = null, running = null;
+  var Intro = window.GamjasIntro || null;
+  var soundOn = true, played = false;
   try {
     soundOn = localStorage.getItem("gamjas-sound") !== "off";
-    seen = localStorage.getItem("gamjas-intro-seen") === "1";
     played = sessionStorage.getItem("gamjas-jingle") === "1";
   } catch (e) {}
   function paintSnd() {
@@ -222,65 +220,29 @@
   sndBtn.addEventListener("click", function () {
     soundOn = !soundOn;
     try { localStorage.setItem("gamjas-sound", soundOn ? "on" : "off"); } catch (e) {}
-    if (!soundOn && jingle) jingle.pause();
     paintSnd();
   });
-  function sound(src) {
-    if (!soundOn || current) return null;
-    var a = new Audio(src); a.volume = 0.8;
-    var p = a.play(); if (p && p.catch) p.catch(function () {});
-    return a;
-  }
-  function flourish() {
+  function flourish() { // after the intro: the hero logo answers with a small pop and a puff of embers
     if (reduce.matches) return;
     var r = mark.getBoundingClientRect();
     mark.classList.remove("flourish"); void mark.offsetWidth; mark.classList.add("flourish");
     document.dispatchEvent(new CustomEvent("gamjas:burst", { detail: { x: r.left + r.width / 2, y: r.top + r.height / 2 } }));
   }
-  function land() { // logo arrives: flourish + sound logo
-    running = null;
-    hero.classList.remove("intro-on");
-    intro.hidden = true;
-    flourish();
-    if (!jingle) jingle = sound("sounds/logo_gamjas.mp3");
-    try { localStorage.setItem("gamjas-intro-seen", "1"); } catch (e) {}
-  }
-  function playIntro() {
-    var shots = intro.querySelectorAll("img");
-    hero.classList.add("intro-on");
-    intro.hidden = false;
-    // cut lengths shrink as it speeds up (never under 200 ms = 5 cuts a second)
-    var cuts = [420, 360, 320, 280, 250, 230, 210, 200, 200];
-    var i = 0, timers = [];
-    function show(k) {
-      shots.forEach(function (im, j) { im.classList.toggle("on", j === k % shots.length); });
-    }
-    var t = 0;
-    cuts.forEach(function (d, k) { timers.push(setTimeout(function () { show(k); }, t)); t += d; });
-    timers.push(setTimeout(function () { intro.classList.add("gather"); }, t));
-    timers.push(setTimeout(land, t + 380));
-    running = { stop: function () { timers.forEach(clearTimeout); intro.classList.remove("gather"); land(); } };
-  }
   function heroFirstTouch(e) {
-    if (current) return;
-    if (running) { running.stop(); return; }                   // second press skips
-    if (played) return;
+    if (played || current || !Intro || Intro.active) return;
     if (e.target.closest && e.target.closest("a, button:not(.wm-btn)")) return; // links keep their own job
     played = true;
     try { sessionStorage.setItem("gamjas-jingle", "1"); } catch (er) {}
     hero.classList.remove("ready");
     if (hint) hint.hidden = true;
-    if (seen || reduce.matches) { land(); return; }
-    playIntro();
+    Intro.play({ base: "intro/", muted: !soundOn }).then(flourish, flourish);
   }
-  if (!played) {
-    hero.classList.add("ready");
-    if (hint) hint.hidden = false;
-    // warm the flip-book images so the first cuts are not blank
-    intro.querySelectorAll("img").forEach(function (im) { im.loading = "eager"; });
+  if (Intro) {
+    try { Intro.preload({ base: "intro/" }); } catch (e) {}
+    if (!played) { hero.classList.add("ready"); if (hint) hint.hidden = false; }
+    hero.addEventListener("pointerdown", heroFirstTouch);
+    hero.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".wm-btn")) { e.preventDefault(); heroFirstTouch(e); } });
   }
-  hero.addEventListener("pointerdown", heroFirstTouch);
-  hero.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".wm-btn")) { e.preventDefault(); heroFirstTouch(e); } });
 
   // deep link: #play-ashen opens the player straight away (needs a click for sound in most browsers)
   var m = /^#play-(\w+)$/.exec(location.hash);
