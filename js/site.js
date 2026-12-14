@@ -12,6 +12,11 @@
     v1:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v1/", ko: "재의 구원자 V1 · 프로토타입", en: "Ashen Savior V1 · Prototype", desktopOnly: true },
     v2:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v2/", ko: "재의 구원자 V2 · 프로토타입", en: "Ashen Savior V2 · Prototype", desktopOnly: true }
   };
+  // On GitHub Pages the games share this origin, so load them by path (same origin).
+  // Elsewhere use the live Pages URL. Dev: ?local=1 on a local publish-root server loads local copies.
+  var PAGES = "https://bravopotatojr-star.github.io";
+  var SAME = location.origin === PAGES || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]local=1/.test(location.search));
+  function gameUrl(u) { return SAME ? u.replace(PAGES, "") : u; }
   function lang() { return root.getAttribute("data-lang") === "en" ? "en" : "ko"; }
 
   /* ---------- language toggle ---------- */
@@ -142,10 +147,10 @@
     if (g.desktopOnly && touchOnly.matches) return;
     current = id; opener = from || document.activeElement;
     document.getElementById("playerTitle").textContent = g[lang()];
-    newTab.href = g.url;
+    newTab.href = gameUrl(g.url);
     loading.hidden = false;
     frame = document.createElement("iframe");
-    frame.src = g.url;
+    frame.src = gameUrl(g.url);
     frame.title = g[lang()];
     frame.setAttribute("allow", "autoplay; fullscreen; gamepad");
     frame.addEventListener("load", function () {
@@ -154,6 +159,7 @@
     });
     stage.appendChild(frame);
     player.hidden = false;
+    barStart();
     document.body.classList.add("playing");
     if (history.replaceState) history.replaceState(null, "", "#play-" + id);
     focusGame();
@@ -167,6 +173,7 @@
     if (!current) return;
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     if (frame) { frame.src = "about:blank"; frame.remove(); frame = null; } // removing the frame stops its audio
+    barStop();
     player.hidden = true;
     document.body.classList.remove("playing");
     current = null;
@@ -193,6 +200,49 @@
       if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); focusGame(); }
     }
   });
+  /* ---------- mobile: the top bar gets out of the way (D-233 ④) ----------
+     Touch or narrow screens: the bar shows for 2 s after a game opens, then slides up so the
+     game fills the screen. It returns when the game posts {gamjas:'pause'} and leaves again on
+     {gamjas:'resume'}. A swipe down from the top edge or a tap on the grab handle shows it for
+     4 s (works for games that send nothing, e.g. V1/V2). PC: the bar always stays. */
+  var bar = player.querySelector(".player-bar");
+  var grab = document.getElementById("playerGrab");
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var barTimer = 0, gamePaused = false, auto = false;
+  function wantsAuto() { return touchOnly.matches || narrow.matches; }
+  function barShow(ms) {
+    clearTimeout(barTimer);
+    player.classList.remove("bar-off");
+    if (auto && ms && !gamePaused) barTimer = setTimeout(barHide, ms);
+  }
+  function barHide() {
+    clearTimeout(barTimer);
+    if (!auto || gamePaused || bar.contains(document.activeElement)) return;
+    player.classList.add("bar-off");
+  }
+  function barStart() {
+    auto = wantsAuto(); gamePaused = false;
+    player.classList.toggle("auto", auto);
+    barShow(2000);
+  }
+  function barStop() { clearTimeout(barTimer); auto = false; gamePaused = false; player.classList.remove("auto", "bar-off"); }
+  window.addEventListener("message", function (e) {
+    if (!frame || e.source !== frame.contentWindow) return;           // only our game frame
+    if (e.origin !== location.origin && e.origin !== PAGES) return;
+    var m = e.data && e.data.gamjas;
+    if (m === "pause") { gamePaused = true; barShow(0); }
+    else if (m === "resume") { gamePaused = false; if (auto) barTimer = setTimeout(barHide, 600); }
+  });
+  grab.addEventListener("click", function () { barShow(4000); });
+  // swipe down from the very top edge (the strip sits above the game's top 18 px)
+  var sy = null;
+  grab.parentNode.addEventListener("touchstart", function (e) { sy = e.touches[0].clientY; }, { passive: true });
+  grab.parentNode.addEventListener("touchmove", function (e) { if (sy != null && e.touches[0].clientY - sy > 24) { sy = null; barShow(4000); } }, { passive: true });
+  grab.parentNode.addEventListener("touchend", function () { sy = null; }, { passive: true });
+  bar.addEventListener("focusin", function () { barShow(0); });
+  bar.addEventListener("focusout", function () { if (auto && !gamePaused) barTimer = setTimeout(barHide, 4000); });
+  bar.addEventListener("pointerdown", function () { if (auto && !gamePaused) barShow(4000); });
+
   // clicking the black stage area (around the iframe while it loads) returns focus to the game
   stage.addEventListener("mousedown", focusGame);
 
