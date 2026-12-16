@@ -468,3 +468,73 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
 }
 .toast.on { opacity: 1; translate: -50% 0; }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* ---------- pull to refresh (D-244) — installed app only; the browser keeps its own ---------- */
+html.ptr-own, html.ptr-own body { overscroll-behavior-y: contain; }
+.ptr {
+  position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 50%; z-index: 90;
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(20, 18, 16, .96); border: 1px solid rgba(255, 138, 42, .45);
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .9);
+  transform: translate(-50%, -56px); opacity: 0; pointer-events: none;
+}
+.ptr span { font-size: 24px; line-height: 1; display: block; }
+.ptr.back { transition: transform .32s cubic-bezier(.2, 1.4, .4, 1), opacity .25s ease; }
+.ptr.ready { border-color: var(--ember); box-shadow: 0 0 0 3px rgba(255, 138, 42, .18), 0 10px 28px -10px rgba(0, 0, 0, .9); }
+.ptr.ready span, .ptr.go span { animation: ptr-spin .7s linear infinite; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ptr.back { transition: opacity .2s ease; }
+  .ptr.ready span, .ptr.go span { animation: none; }
+}
+
+/* D-244 fix: the D-242 share button made the KO header wrap on phones (「게/임」, 「KO/E/N」).
+   Keep words whole; on very narrow phones drop the two nav links (the hero has the same two buttons). */
+.nav a, .lang { white-space: nowrap; }
+
+.brand, .tools > * { flex: none; }
+
+/* ---------- D-246: narrow screens — one language, two-row header ---------- */
+.tools { display: flex; align-items: center; gap: 22px; }
+html { scroll-padding-top: 72px; }
+@media (max-width: 760px) {
+  /* game names: only the language the KO/EN button picked (wide screens keep the KO brush + EN caps pair as a title lock-up) */
+  html[data-lang="ko"] .title-en, html[data-lang="ko"] #ashenTitle .brush-en.sub { display: none; }
+  html[data-lang="en"] .title-ko, html[data-lang="en"] #ashenTitle .brush-ko.big { display: none; }
+  html[data-lang="en"] .title-en { display: inline; margin: 0; font-family: var(--brush-en); font-size: clamp(1.7rem, 8vw, 2.2rem); letter-spacing: 0; color: var(--hanji); font-weight: 400; }
+  html[data-lang="en"] #ashenTitle .brush-en.sub { font-size: clamp(2.2rem, 9vw, 3rem); margin: 0; color: var(--hanji); }
+}
+@media (max-width: 560px) {
+  /* header: row 1 = logo + menu, row 2 = small sound / language / share, right-aligned */
+  .top { flex-wrap: wrap; row-gap: 4px; column-gap: 14px; padding-block: 8px 6px; }
+  .top.solid { padding-block: 6px 5px; }
+  .brand img { width: 88px; }
+  .nav { gap: 16px; }
+  .nav a { font-size: .9rem; padding: 4px 2px; }
+  .tools { flex-basis: 100%; justify-content: flex-end; gap: 8px; }
+  .tools .snd { width: 32px; height: 28px; }
+  .tools .snd svg { width: 15px; height: 15px; }
+  .tools .lang { padding: 6px 10px; font-size: .74rem; }
+  html { scroll-padding-top: 96px; }
+}
+
+/* ---------- D-249: richer intros, control badges, folding controls ---------- */
+.hero-sub { margin: 10px auto 0; max-width: 46ch; color: var(--muted); font-size: clamp(.92rem, 1.6vw, 1.02rem); line-height: 1.6; text-wrap: balance; }
+.ctl-badges { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ctl-badges > span { font: 600 .78rem/1 var(--sans); padding: 6px 9px; border-radius: 999px; border: 1px solid rgba(255, 138, 42, .35); color: var(--hanji); background: rgba(255, 138, 42, .06); white-space: nowrap; }
+.ctl-more { border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.ctl-more > summary { cursor: pointer; font-weight: 700; font-size: .9rem; padding: 10px 0; list-style-position: inside; }
+.ctl-more[open] > summary { border-bottom: 1px solid var(--line); }
+.ctl.ctl-sm { font-size: .84rem; margin: 4px 0; }
+.ctl.ctl-sm th, .ctl.ctl-sm td { padding: 7px 6px; }
+.ctl.ctl-sm tbody th { white-space: normal; }
+.ctl-note { margin: 6px 0 10px; font-size: .82rem; color: var(--muted); line-height: 1.6; }
+.more-btn { display: none; margin: 2px 0 0; padding: 4px 0; border: 0; background: none; color: var(--ember-hi); font: 700 .86rem/1.2 var(--sans); cursor: pointer; }
+@media (max-width: 760px) {
+  /* D-246 rule for intros: one language (the lang toggle already does that), two lines, then 「더 보기」 */
+  .clamp2:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .clamp2.has-more + .more-btn, .has-more + .more-btn { display: inline-block; }
+}
+.ctl.ctl-sm td, .ctl.ctl-sm th { overflow-wrap: anywhere; }
+@media (max-width: 420px) { .ctl-more { padding: 0 8px; } .ctl.ctl-sm th, .ctl.ctl-sm td { padding: 6px 4px; } }
+.ctl.ctl-sm thead th { overflow-wrap: normal; letter-spacing: .06em; font-size: .68rem; }

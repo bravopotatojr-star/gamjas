@@ -7,8 +7,8 @@
 
   /* ---------- games ---------- */
   var GAMES = {
-    ashen:  { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v3/", ko: "재의 구원자 · ASHEN SAVIOR", en: "ASHEN SAVIOR · 재의 구원자" },
-    amigos: { url: "https://bravopotatojr-star.github.io/amigos-paraiso/", ko: "AMIGOS PARAÍSO", en: "AMIGOS PARAÍSO" },
+    ashen:  { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v3/", ko: "재의 구원자", en: "Ashen Savior" },
+    amigos: { url: "https://bravopotatojr-star.github.io/amigos-paraiso/", ko: "Amigos Paraíso", en: "Amigos Paraíso" },
     v1:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v1/", ko: "재의 구원자 V1 · 프로토타입", en: "Ashen Savior V1 · Prototype" },
     v2:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v2/", ko: "재의 구원자 V2 · 프로토타입", en: "Ashen Savior V2 · Prototype" }
   };
@@ -301,20 +301,97 @@
     hero.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".wm-btn")) { e.preventDefault(); heroFirstTouch(e); } });
   }
 
+  // ---- D-249: long intros fold to two lines on narrow screens, with a 「더 보기 / More」 button ----
+  var clamps = [].slice.call(document.querySelectorAll(".clamp2"));
+  clamps.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "more-btn"; b.setAttribute("aria-expanded", "false");
+    b.innerHTML = '<span lang="ko">더 보기</span><span lang="en">More</span>';
+    b.addEventListener("click", function () {
+      var o = p.classList.toggle("open"); b.setAttribute("aria-expanded", o ? "true" : "false");
+      b.innerHTML = o ? '<span lang="ko">접기</span><span lang="en">Less</span>' : '<span lang="ko">더 보기</span><span lang="en">More</span>';
+    });
+    p.parentNode.insertBefore(b, p.nextSibling);
+  });
+  function measureClamps() {
+    clamps.forEach(function (p) { if (!p.classList.contains("open")) p.classList.toggle("has-more", p.scrollHeight > p.clientHeight + 2); });
+  }
+  measureClamps();
+  window.addEventListener("resize", measureClamps);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureClamps);
+  langBtn.addEventListener("click", function () { setTimeout(measureClamps, 0); });
+
+  // ---- pull to refresh (D-244) ----
+  // Only in the installed app (standalone / fullscreen): there the browser has no pull-to-refresh of its own.
+  // In a normal mobile browser the native one is kept untouched (no double spinner, no double reload).
+  var ptrEl = document.getElementById("ptr");
+  function standalone() {
+    try { if (navigator.standalone === true) return true; } catch (e) {}
+    try { return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: minimal-ui)").matches; } catch (e) { return false; }
+  }
+  (function () {
+    if (!ptrEl || !("ontouchstart" in window)) return;
+    var TH = 70, MAX = 120, on = false, sx = 0, sy = 0, armed = false, pulling = false, d = 0, going = false;
+    function own() { return standalone(); }
+    function sync() { root.classList.toggle("ptr-own", own()); }
+    sync(); try { matchMedia("(display-mode: standalone)").addEventListener("change", sync); } catch (e) {}
+    function draw() {
+      ptrEl.style.transform = "translate(-50%," + (d - 56).toFixed(1) + "px) rotate(" + (d * 3.2).toFixed(0) + "deg)";
+      ptrEl.style.opacity = Math.min(1, d / 40).toFixed(2);
+      ptrEl.classList.toggle("ready", d >= TH);
+    }
+    function reset() {
+      pulling = false; armed = false; d = 0;
+      ptrEl.classList.add("back"); ptrEl.classList.remove("ready");
+      ptrEl.style.transform = "translate(-50%,-56px)"; ptrEl.style.opacity = "0";
+    }
+    window.addEventListener("touchstart", function (e) {
+      armed = false; pulling = false;
+      if (going || !own() || current || (Intro && Intro.active) || e.touches.length !== 1 || window.scrollY > 0) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; armed = true;
+    }, { passive: true });
+    window.addEventListener("touchmove", function (e) {
+      if (!armed) return;
+      var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (!pulling) {
+        if (e.touches.length !== 1 || dy < -4 || Math.abs(dx) > 12 || window.scrollY > 0) { armed = false; return; }  // scroll up / sideways: not ours
+        if (dy > 8 && dy > Math.abs(dx) * 1.5) { pulling = true; ptrEl.classList.remove("back"); } else return;
+      }
+      if (e.cancelable) e.preventDefault();
+      d = MAX * (1 - Math.exp(-Math.max(0, dy) / 170));   // resistance: ~140 px of finger for the 70 px threshold
+      draw();
+    }, { passive: false });
+    function end() {
+      if (!armed) return;
+      armed = false;
+      if (pulling && d >= TH) {
+        going = true; pulling = false;
+        ptrEl.classList.add("go"); ptrEl.style.transform = "translate(-50%," + (TH - 56) + "px)"; ptrEl.style.opacity = "1";
+        setTimeout(function () { location.reload(); }, 180);
+      } else if (pulling) reset();
+    }
+    window.addEventListener("touchend", end, { passive: true });
+    window.addEventListener("touchcancel", function () { if (armed && pulling) reset(); armed = false; }, { passive: true });
+  })();
+
   // ---- share (D-242): phone → native share sheet; PC / unsupported → copy the link + toast ----
   var SITE = "https://bravopotatojr-star.github.io/gamjas/";
+  // D-246 (share preview fix): a fresh query so messengers (KakaoTalk...) scrape the page again instead of an old cached copy without an image.
+  // Bump SV when the preview cards change.
+  var SV = "s=2";
+  function sv(u) { var i = u.indexOf("#"), h = i < 0 ? "" : u.slice(i); u = i < 0 ? u : u.slice(0, i); return u + (u.indexOf("?") < 0 ? "?" : "&") + SV + h; }
   var SHARE = {
     site:   { url: SITE, title: "Gamjas",
-              ko: "Gamjas — 작은 감자밭에서 만든 게임들", en: "Gamjas — games grown in a small potato patch" },
+              ko: "Gamjas — 작은 감자밭에서 만든 게임들. 2인 로컬 협동 도시 액션과 결말 셋의 픽셀 액션 RPG를 브라우저에서 바로", en: "Gamjas — games grown in a small potato patch: two-player local co-op city action and a pixel action RPG with three endings, right in your browser" },
     ashen:  { url: GAMES.ashen.url, title: "재의 구원자 · Ashen Savior",
-              ko: "기억을 잃고 재의 제단에서 깨어난 「나」. 픽셀 액션 RPG — 브라우저에서 바로 플레이", en: "Wake on an altar of ash with no memory. A pixel action RPG — play in your browser" },
+              ko: "기억을 잃고 재의 제단에서 깨어난 「나」. 결말 A·B·C로 갈리는 픽셀 액션 RPG — 영어 음성·한국어 자막, 게임패드·키보드·터치로 브라우저에서 바로", en: "Wake on an altar of ash with no memory. A pixel action RPG with endings A, B and C — English voice, Korean subtitles; gamepad, keyboard or touch, right in your browser" },
     amigos: { url: GAMES.amigos.url, title: "Amigos Paraíso",
-              ko: "1940년대 남미 항구 도시를 둘이서 누비는 탑다운 액션 — 브라우저에서 바로 플레이", en: "Roam a 1940s South American port city, solo or with a friend — play in your browser" },
+              ko: "둘이 한 화면에서 같이 하는 2인 로컬 협동 도시 액션! 컨트롤러 2개나 키보드 하나로, 브라우저에서 바로 플레이", en: "Two-player local co-op city action on one split screen — two controllers or one keyboard, right in your browser" },
     // prototypes have no preview card of their own, so share them through the site (Gamjas card + opens the player)
     v1:     { url: SITE + "#play-v1", title: "재의 구원자 V1 · Prototype",
-              ko: "재의 구원자 첫 2D 프로토타입 — Gamjas에서 바로 플레이", en: "The first 2D prototype of Ashen Savior — play it on Gamjas" },
+              ko: "재의 구원자를 처음 만들어 본 2D 시제품 (결말 A·B·C, 영어 음성) — Gamjas에서 바로 플레이", en: "The first 2D prototype of Ashen Savior (endings A, B, C; English voice) — play it on Gamjas" },
     v2:     { url: SITE + "#play-v2", title: "재의 구원자 V2 · Prototype",
-              ko: "재의 구원자 3D 프로토타입 — Gamjas에서 바로 플레이", en: "The 3D prototype of Ashen Savior — play it on Gamjas" }
+              ko: "같은 이야기를 3인칭 3D로 옮겨 본 재의 구원자 시제품 — Gamjas에서 바로 플레이", en: "Ashen Savior's story in third-person 3D, an early prototype — play it on Gamjas" }
   };
   var toastEl = document.getElementById("toast"), toastT = 0;
   function toast(msg) {
@@ -339,10 +416,11 @@
   }
   function share(id) {
     var s = SHARE[id]; if (!s) return;
-    var data = { title: s.title, text: s[lang()], url: s.url };
+    var url = sv(s.url);
+    var data = { title: s.title, text: s[lang()], url: url };   // url is always passed: that is what the messenger scrapes
     if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
-      navigator.share(data).catch(function (e) { if (!e || e.name !== "AbortError") copyLink(s.url); });
-    } else copyLink(s.url);
+      navigator.share(data).catch(function (e) { if (!e || e.name !== "AbortError") copyLink(url); });
+    } else copyLink(url);
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-share]");

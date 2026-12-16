@@ -11,15 +11,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gamjas">
 <meta property="og:title" content="Gamjas — Independent game studio">
-<meta property="og:description" content="재의 구원자 · Amigos Paraíso — 브라우저에서 바로 플레이. Play in your browser.">
+<meta property="og:description" content="2인 로컬 협동 도시 액션 「Amigos Paraíso」와 결말 셋의 픽셀 액션 RPG 「재의 구원자」 — 설치 없이 브라우저에서, 게임패드·키보드·터치로. Two-player local co-op city action and a pixel action RPG with three endings — play in your browser.">
 <meta property="og:url" content="https://bravopotatojr-star.github.io/gamjas/">
-<meta property="og:image" content="https://bravopotatojr-star.github.io/gamjas/icons/social_gamjas.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
+<meta property="og:image" content="https://bravopotatojr-star.github.io/gamjas/icons/og-gamjas.jpg">
+<meta property="og:image:secure_url" content="https://bravopotatojr-star.github.io/gamjas/icons/og-gamjas.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gamjas — indie game studio logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gamjas — Independent game studio">
-<meta name="twitter:description" content="재의 구원자 · Amigos Paraíso — 브라우저에서 바로 플레이. Play in your browser.">
+<meta name="twitter:description" content="2인 로컬 협동 도시 액션 「Amigos Paraíso」와 결말 셋의 픽셀 액션 RPG 「재의 구원자」 — 설치 없이 브라우저에서, 게임패드·키보드·터치로. Two-player local co-op city action and a pixel action RPG with three endings — play in your browser.">
 <meta name="twitter:image" content="https://bravopotatojr-star.github.io/gamjas/icons/social_gamjas.png">
 <link rel="icon" href="icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
@@ -52,11 +54,13 @@
     <a href="#about"><span lang="ko">소개</span><span lang="en">About</span></a>
     <a href="https://github.com/bravopotatojr-star" rel="noopener">GitHub</a>
   </nav>
-  <button class="snd share-top" type="button" data-share="site" aria-label="Gamjas 공유하기 / Share Gamjas" title="공유 / Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button>
-  <button class="snd" type="button" id="soundBtn" aria-pressed="true" aria-label="사운드 로고 소리 / Sound logo" title="소리 켜기·끄기 / Sound on·off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
-  <button class="lang" type="button" id="langBtn" aria-label="언어 바꾸기 / Switch language">
-    <span class="lang-ko" aria-hidden="true">KO</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-en" aria-hidden="true">EN</span>
-  </button>
+  <div class="tools">
+    <button class="snd share-top" type="button" data-share="site" aria-label="Gamjas 공유하기 / Share Gamjas" title="공유 / Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button>
+    <button class="snd" type="button" id="soundBtn" aria-pressed="true" aria-label="사운드 로고 소리 / Sound logo" title="소리 켜기·끄기 / Sound on·off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+    <button class="lang" type="button" id="langBtn" aria-label="언어 바꾸기 / Switch language">
+      <span class="lang-ko" aria-hidden="true">KO</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-en" aria-hidden="true">EN</span>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -70,6 +74,7 @@
       <span lang="ko">작은 감자밭에서, 오래 타는 불씨 같은 게임을 만듭니다.</span>
       <span lang="en">From a small potato patch, we make games that smoulder long.</span>
     </p>
+    <p class="hero-sub clamp2"><span lang="ko">2인 로컬 협동 도시 액션과, 결말 셋의 픽셀 액션 RPG. 설치 없이 브라우저에서 — 게임패드·키보드·터치로.</span><span lang="en">Two-player local co-op city action, and a pixel action RPG with three endings. No install, right in your browser — on a gamepad, keyboard or touch screen.</span></p>
     <div class="hero-cta">
       <a class="btn btn-ember" href="#ashen"><span lang="ko">게임 보기</span><span lang="en">See the games</span></a>
       <a class="btn btn-ghost" href="#about"><span lang="ko">스튜디오 소개</span><span lang="en">About the studio</span></a>
@@ -96,8 +101,21 @@
         <div class="card-body">
           <p class="card-tag"><span lang="ko">정식 출시 · 픽셀 액션 RPG</span><span lang="en">Released · Pixel action RPG</span></p>
           <h3><span class="title-ko">재의 구원자</span> <span class="title-en">ASHEN SAVIOR</span></h3>
-          <p class="card-text"><span lang="ko">기억을 잃고 재의 제단에서 깨어난 「나」. 결말은 셋.</span><span lang="en">Wake on an altar of ash with no memory. Three endings.</span></p>
+          <p class="card-text clamp2"><span lang="ko">기억을 잃고 재의 제단에서 깨어난 「나」. 교단과 마녀, 짐승을 지나 세상을 시들게 한 진실에 닿는 픽셀 액션 RPG. 3타 콤보·모아 치기·구르기로 싸우고, 선택에 따라 결말 A·B·C로 갈려요. 영어 음성에 한국어 자막, 메뉴까지 게임패드 하나로.</span><span lang="en">You wake on an altar of ash with no memory. Cut through cultists, a witch and beasts to the truth behind a withering world. Three-hit combos, charged blows and dodge rolls; your choices lead to ending A, B or C. English voice with Korean subtitles, and every menu works on a gamepad.</span></p>
           <p class="plat"><span>PC</span><span lang="ko">모바일</span><span lang="en">Mobile</span></p>
+          <p class="ctl-badges"><span><span lang="ko">🎮 게임패드</span><span lang="en">🎮 Gamepad</span></span><span><span lang="ko">⌨️ 키보드·마우스</span><span lang="en">⌨️ Keyboard · mouse</span></span><span><span lang="ko">📱 터치</span><span lang="en">📱 Touch</span></span></p>
+          <details class="ctl-more"><summary><span lang="ko">조작법</span><span lang="en">Controls</span></summary>
+            <table class="ctl ctl-sm"><thead><tr><th scope="col"><span lang="ko">동작</span><span lang="en">Action</span></th><th scope="col"><span lang="ko">🎮 패드</span><span lang="en">🎮 Gamepad</span></th><th scope="col"><span lang="ko">⌨️ 키보드</span><span lang="en">⌨️ Keyboard</span></th></tr></thead><tbody>
+              <tr><th scope="row"><span lang="ko">이동</span><span lang="en">Move</span></th><td><span lang="ko">왼쪽 스틱 / 십자키</span><span lang="en">Left stick / D-pad</span></td><td><kbd>W A S D</kbd> / ←↑↓→</td></tr>
+              <tr><th scope="row"><span lang="ko">공격 (3타 콤보)</span><span lang="en">Attack (3-hit combo)</span></th><td>A</td><td><kbd>J</kbd> / <kbd>Space</kbd> · <span lang="ko">좌클릭</span><span lang="en">left-click</span></td></tr>
+              <tr><th scope="row"><span lang="ko">강공 (모아 치기)</span><span lang="en">Heavy (charged)</span></th><td>Y / RB</td><td><kbd>I</kbd> / <kbd>U</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">구르기</span><span lang="en">Dodge roll</span></th><td>B</td><td><kbd>K</kbd> / <kbd>Shift</kbd> · <span lang="ko">우클릭</span><span lang="en">right-click</span></td></tr>
+              <tr><th scope="row"><span lang="ko">조사 · 대화</span><span lang="en">Inspect · talk</span></th><td>X</td><td><kbd>E</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">보상 마법 鐵 (얻은 뒤)</span><span lang="en">Reward magic 鐵 (once earned)</span></th><td>RT</td><td><kbd>L</kbd> · <span lang="ko">휠 클릭</span><span lang="en">wheel click</span></td></tr>
+              <tr><th scope="row"><span lang="ko">메뉴</span><span lang="en">Menu</span></th><td>Start / Back</td><td><kbd>Esc</kbd> / <kbd>Tab</kbd></td></tr>
+            </tbody></table>
+            <p class="ctl-note"><span lang="ko">📱 터치: 떠다니는 스틱 · 공격 · 구르기 · 조사 · ≡ 메뉴 버튼</span><span lang="en">📱 Touch: floating stick · Attack · Roll · Inspect · ≡ menu buttons</span></p>
+          </details>
           <p class="prod"><img src="img/genius-sut-paper.webp" width="60" height="29" alt="" aria-hidden="true"> Production: Genius 숯</p>
           <div class="card-actions">
             <button class="btn btn-ember play" type="button" data-play="ashen"><span class="tri" aria-hidden="true"></span><span lang="ko">플레이</span><span lang="en">Play</span></button>
@@ -113,10 +131,24 @@
           <img src="img/amigos-title-640.webp" srcset="img/amigos-title-640.webp 640w, img/amigos-title.webp 1250w" sizes="(max-width: 760px) 92vw, 46vw" width="640" height="361" alt="" loading="lazy" decoding="async">
         </a>
         <div class="card-body">
-          <p class="card-tag"><span lang="ko">정식 출시 · 탑다운 액션 · 2인</span><span lang="en">Released · Top-down action · 2 players</span></p>
+          <p class="card-tag"><span lang="ko">정식 출시 · 2인 로컬 협동 · 탑다운 액션</span><span lang="en">Released · 2-player local co-op · Top-down action</span></p>
           <h3><span class="title-en-only">AMIGOS PARAÍSO</span></h3>
-          <p class="card-text"><span lang="ko">1940년대 남미 항구 도시를 둘이서 누비는 탑다운 액션.</span><span lang="en">Roam a 1940s South American port city, solo or with a friend.</span></p>
+          <p class="card-text clamp2"><span lang="ko">한 대의 화면을 둘이 나눠 쓰는 2인 로컬 협동 도시 액션. 1940년대 남미 항구 도시에서 배달과 경찰 근무를 하고, 차·탱크·헬기를 몰고, 5분마다 나타나는 전설 괴수를 함께 잡아요. 컨트롤러 2개로도, 키보드 하나를 둘이 나눠서도 할 수 있어요. 혼자서도 OK.</span><span lang="en">Two-player local co-op city action on one shared, split screen. Run deliveries and police shifts in a 1940s South American port town, drive cars, tanks and helicopters, and team up against a legendary beast every five minutes. Two controllers, or one keyboard shared by two. Solo works too.</span></p>
           <p class="plat"><span>PC</span><span lang="ko">모바일</span><span lang="en">Mobile</span></p>
+          <p class="ctl-badges"><span><span lang="ko">👥 2인 로컬 협동</span><span lang="en">👥 2P local co-op</span></span><span><span lang="ko">🎮 게임패드 ×2</span><span lang="en">🎮 Gamepad ×2</span></span><span><span lang="ko">⌨️ 키보드·마우스</span><span lang="en">⌨️ Keyboard · mouse</span></span><span><span lang="ko">📱 터치 (혼자)</span><span lang="en">📱 Touch (solo)</span></span></p>
+          <details class="ctl-more"><summary><span lang="ko">조작법</span><span lang="en">Controls</span></summary>
+            <table class="ctl ctl-sm"><thead><tr><th scope="col"><span lang="ko">동작</span><span lang="en">Action</span></th><th scope="col"><span lang="ko">🎮 패드</span><span lang="en">🎮 Gamepad</span></th><th scope="col"><span lang="ko">⌨️ 키보드</span><span lang="en">⌨️ Keyboard</span></th></tr></thead><tbody>
+              <tr><th scope="row"><span lang="ko">이동 · 달리기</span><span lang="en">Move · run</span></th><td><span lang="ko">L스틱 (끝까지 = 달리기)</span><span lang="en">L-stick (push fully = run)</span></td><td>←↑↓→ · <kbd>Shift</kbd> · <span lang="ko">우클릭 = 그곳으로</span><span lang="en">right-click = go there</span></td></tr>
+              <tr><th scope="row"><span lang="ko">공격 · 구매</span><span lang="en">Attack · buy</span></th><td><span lang="ko">A · R스틱 조준</span><span lang="en">A · R-stick aims</span></td><td><kbd>Z</kbd> / <kbd>Space</kbd> · <span lang="ko">좌클릭</span><span lang="en">left-click</span></td></tr>
+              <tr><th scope="row"><span lang="ko">타기 · 내리기</span><span lang="en">Get in · out</span></th><td>X</td><td><kbd>X</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">무기 바꾸기</span><span lang="en">Switch weapon</span></th><td>LB / RB</td><td><kbd>C</kbd> · <span lang="ko">휠</span><span lang="en">wheel</span></td></tr>
+              <tr><th scope="row"><span lang="ko">가속 · 브레이크</span><span lang="en">Throttle · brake</span></th><td>RT / LT</td><td>↑ / ↓</td></tr>
+              <tr><th scope="row"><span lang="ko">경적 · 사이렌</span><span lang="en">Horn · siren</span></th><td>Y</td><td><kbd>V</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">역따봉 👎 (차: 핸드브레이크)</span><span lang="en">Thumbs-down 👎 (car: handbrake)</span></th><td>B</td><td><kbd>D</kbd> <span lang="ko">(차: </span><span lang="en">(car: </span><kbd>Space</kbd>)</td></tr>
+              <tr><th scope="row"><span lang="ko">일시정지</span><span lang="en">Pause</span></th><td>Start</td><td><kbd>P</kbd> / <kbd>Esc</kbd></td></tr>
+            </tbody></table>
+            <p class="ctl-note"><span lang="ko">👥 둘이 하기: 1P <kbd>W A S D</kbd> · <kbd>G</kbd> 공격 · <kbd>H</kbd> 타기 / 2P ←↑↓→ · <kbd>K</kbd>·<kbd>/</kbd>·<kbd>Enter</kbd> 공격 · <kbd>L</kbd> 타기 — 컨트롤러는 사람마다 하나씩. 키는 설정에서 바꿀 수 있어요.</span><span lang="en">👥 Two players: P1 <kbd>W A S D</kbd> · <kbd>G</kbd> attack · <kbd>H</kbd> get in / P2 ←↑↓→ · <kbd>K</kbd>·<kbd>/</kbd>·<kbd>Enter</kbd> attack · <kbd>L</kbd> get in — or one controller each. Keys can be remapped in settings.</span></p>
+          </details>
           <p class="prod"><img src="img/genius-sut-paper.webp" width="60" height="29" alt="" aria-hidden="true"> Production: Genius 숯</p>
           <div class="card-actions">
             <button class="btn btn-ember play" type="button" data-play="amigos"><span class="tri" aria-hidden="true"></span><span lang="ko">플레이</span><span lang="en">Play</span></button>
@@ -138,7 +170,19 @@
         </div>
         <div class="card-body">
           <h4>재의 구원자 V1 <span class="muted">· 2D · PC · 모바일</span></h4>
-          <p class="card-text"><span lang="ko">손그림 셀 스프라이트로 만든 첫 2D 판.</span><span lang="en">The first 2D take, with hand-drawn cel sprites.</span></p>
+          <p class="card-text clamp2"><span lang="ko">재의 구원자를 처음 만들어 본 2D 시제품. 같은 이야기와 결말 A·B·C를 손그림 셀 스프라이트로 담았어요. 영어 음성·한국어 자막.</span><span lang="en">The first 2D prototype of Ashen Savior: the same story and endings A, B and C, drawn as hand-drawn cel sprites. English voice, Korean subtitles.</span></p>
+          <p class="ctl-badges"><span><span lang="ko">🎮 게임패드</span><span lang="en">🎮 Gamepad</span></span><span><span lang="ko">⌨️ 키보드</span><span lang="en">⌨️ Keyboard</span></span><span><span lang="ko">📱 터치</span><span lang="en">📱 Touch</span></span></p>
+          <details class="ctl-more"><summary><span lang="ko">조작법</span><span lang="en">Controls</span></summary>
+            <table class="ctl ctl-sm"><thead><tr><th scope="col"><span lang="ko">동작</span><span lang="en">Action</span></th><th scope="col"><span lang="ko">🎮 패드</span><span lang="en">🎮 Gamepad</span></th><th scope="col"><span lang="ko">⌨️ 키보드</span><span lang="en">⌨️ Keyboard</span></th></tr></thead><tbody>
+              <tr><th scope="row"><span lang="ko">이동</span><span lang="en">Move</span></th><td><span lang="ko">왼쪽 스틱 / 십자키</span><span lang="en">Left stick / D-pad</span></td><td><kbd>W A S D</kbd> / ←↑↓→</td></tr>
+              <tr><th scope="row"><span lang="ko">공격</span><span lang="en">Attack</span></th><td>A</td><td><kbd>J</kbd> / <kbd>Space</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">구르기</span><span lang="en">Dodge roll</span></th><td>B</td><td><kbd>K</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">대시</span><span lang="en">Dash</span></th><td>—</td><td><kbd>Shift</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">조사 · 대화</span><span lang="en">Inspect · talk</span></th><td>X / Y</td><td><kbd>E</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">보상 마법 鐵</span><span lang="en">Reward magic 鐵</span></th><td>RT</td><td><kbd>L</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">메뉴</span><span lang="en">Menu</span></th><td>Start / Back</td><td><kbd>Esc</kbd> / <kbd>Tab</kbd></td></tr>
+            </tbody></table>
+          </details>
           <div class="card-actions">
             <button class="btn btn-line play" type="button" data-play="v1"><span class="tri" aria-hidden="true"></span><span lang="ko">플레이</span><span lang="en">Play</span></button>
             <button class="btn btn-ghost share" type="button" data-share="v1" aria-label="재의 구원자 V1 공유하기 / Share Ashen Savior V1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span lang="ko">공유</span><span lang="en">Share</span></button>
@@ -153,7 +197,19 @@
         </div>
         <div class="card-body">
           <h4>재의 구원자 V2 <span class="muted">· 3D · PC · 모바일</span></h4>
-          <p class="card-text"><span lang="ko">three.js로 옮겨 본 3인칭 3D 판.</span><span lang="en">A third-person 3D take built with three.js.</span></p>
+          <p class="card-text clamp2"><span lang="ko">같은 이야기를 three.js 3인칭 3D로 옮겨 본 시제품. 적 고정(록온) 전투, 결말 A·B·C, 영어 음성·한국어 자막.</span><span lang="en">The same story moved to third-person 3D with three.js: lock-on combat, endings A, B and C, English voice with Korean subtitles.</span></p>
+          <p class="ctl-badges"><span><span lang="ko">🎮 게임패드</span><span lang="en">🎮 Gamepad</span></span><span><span lang="ko">⌨️ 키보드</span><span lang="en">⌨️ Keyboard</span></span><span><span lang="ko">📱 터치</span><span lang="en">📱 Touch</span></span></p>
+          <details class="ctl-more"><summary><span lang="ko">조작법</span><span lang="en">Controls</span></summary>
+            <table class="ctl ctl-sm"><thead><tr><th scope="col"><span lang="ko">동작</span><span lang="en">Action</span></th><th scope="col"><span lang="ko">🎮 패드</span><span lang="en">🎮 Gamepad</span></th><th scope="col"><span lang="ko">⌨️ 키보드</span><span lang="en">⌨️ Keyboard</span></th></tr></thead><tbody>
+              <tr><th scope="row"><span lang="ko">이동</span><span lang="en">Move</span></th><td><span lang="ko">왼쪽 스틱 / 십자키</span><span lang="en">Left stick / D-pad</span></td><td><kbd>W A S D</kbd> / ←↑↓→</td></tr>
+              <tr><th scope="row"><span lang="ko">공격</span><span lang="en">Attack</span></th><td>A</td><td><kbd>J</kbd> / <kbd>Space</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">구르기</span><span lang="en">Dodge roll</span></th><td>B</td><td><kbd>K</kbd> / <kbd>Shift</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">적 고정 (록온)</span><span lang="en">Lock on</span></th><td>LB / RB</td><td><kbd>Q</kbd> / <kbd>F</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">조사 · 대화</span><span lang="en">Inspect · talk</span></th><td>X / Y</td><td><kbd>E</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">보상 마법 鐵</span><span lang="en">Reward magic 鐵</span></th><td>RT</td><td><kbd>L</kbd></td></tr>
+              <tr><th scope="row"><span lang="ko">메뉴</span><span lang="en">Menu</span></th><td>Start / Back</td><td><kbd>Esc</kbd> / <kbd>Tab</kbd></td></tr>
+            </tbody></table>
+          </details>
           <div class="card-actions">
             <button class="btn btn-line play" type="button" data-play="v2"><span class="tri" aria-hidden="true"></span><span lang="ko">플레이</span><span lang="en">Play</span></button>
             <button class="btn btn-ghost share" type="button" data-share="v2" aria-label="재의 구원자 V2 공유하기 / Share Ashen Savior V2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span lang="ko">공유</span><span lang="en">Share</span></button>
@@ -211,9 +267,9 @@
             <tr><th scope="row"><span lang="ko">이동</span><span lang="en">Move</span></th><td><kbd>WASD</kbd> / <kbd>←↑↓→</kbd></td><td><span lang="ko">왼쪽 스틱</span><span lang="en">Left stick</span></td></tr>
             <tr><th scope="row"><span lang="ko">약공 (3타 콤보)</span><span lang="en">Light attack (3-hit)</span></th><td><kbd>J</kbd> / <kbd>Space</kbd></td><td><kbd>A</kbd></td></tr>
             <tr><th scope="row"><span lang="ko">강공 (모아 치기)</span><span lang="en">Heavy (charge)</span></th><td><kbd>I</kbd> / <kbd>U</kbd></td><td><kbd>Y</kbd> / <kbd>RB</kbd></td></tr>
-            <tr><th scope="row"><span lang="ko">구르기</span><span lang="en">Dodge roll</span></th><td><kbd>K</kbd> / <kbd>Shift</kbd></td><td>—</td></tr>
+            <tr><th scope="row"><span lang="ko">구르기</span><span lang="en">Dodge roll</span></th><td><kbd>K</kbd> / <kbd>Shift</kbd></td><td>B</td></tr>
             <tr><th scope="row"><span lang="ko">조사 · 대화</span><span lang="en">Inspect · Talk</span></th><td><kbd>E</kbd></td><td><kbd>X</kbd></td></tr>
-            <tr><th scope="row"><span lang="ko">확인 · 메뉴 · 음악</span><span lang="en">Confirm · Menu · Music</span></th><td><kbd>Enter</kbd> · <kbd>Esc</kbd>/<kbd>Tab</kbd> · <kbd>M</kbd></td><td>—</td></tr>
+            <tr><th scope="row"><span lang="ko">확인 · 메뉴 · 음악</span><span lang="en">Confirm · Menu · Music</span></th><td><kbd>Enter</kbd> · <kbd>Esc</kbd>/<kbd>Tab</kbd> · <kbd>M</kbd></td><td>A · Start / Back</td></tr>
           </tbody>
         </table>
         </div>
@@ -273,23 +329,25 @@
         <table class="ctl">
           <thead><tr><th scope="col"><span lang="ko">동작</span><span lang="en">Action</span></th><th scope="col"><span lang="ko">키보드 · 마우스</span><span lang="en">Keyboard · Mouse</span></th><th scope="col"><span lang="ko">컨트롤러</span><span lang="en">Controller</span></th></tr></thead>
           <tbody>
-            <tr><th scope="row"><span lang="ko">이동 · 달리기</span><span lang="en">Move · Run</span></th><td><kbd>WASD</kbd> / <kbd>←↑↓→</kbd> · <kbd>Shift</kbd>; <span lang="ko">우클릭 = 그곳으로</span><span lang="en">right-click = go there</span></td><td><span lang="ko">왼쪽 스틱 (끝까지 = 달리기)</span><span lang="en">Left stick (push fully to run)</span></td></tr>
-            <tr><th scope="row"><span lang="ko">공격</span><span lang="en">Attack</span></th><td><span lang="ko">좌클릭</span><span lang="en">Left-click</span> / <kbd>Space</kbd></td><td><kbd>A</kbd> · <span lang="ko">오른쪽 스틱 조준</span><span lang="en">right stick aims</span></td></tr>
-            <tr><th scope="row"><span lang="ko">차 타기 · 내리기</span><span lang="en">Enter · Exit vehicle</span></th><td><kbd>E</kbd></td><td><kbd>X</kbd></td></tr>
-            <tr><th scope="row"><span lang="ko">무기 바꾸기</span><span lang="en">Switch weapon</span></th><td><kbd>Q</kbd> · <span lang="ko">휠</span><span lang="en">wheel</span></td><td><kbd>LB</kbd> / <kbd>RB</kbd></td></tr>
-            <tr><th scope="row"><span lang="ko">운전</span><span lang="en">Driving</span></th><td><kbd>Space</kbd> <span lang="ko">핸드브레이크</span><span lang="en">handbrake</span> · <kbd>H</kbd> <span lang="ko">경적</span><span lang="en">horn</span></td><td><kbd>RT</kbd>/<kbd>LT</kbd> · <kbd>B</kbd> · <kbd>Y</kbd></td></tr>
-            <tr><th scope="row"><span lang="ko">비행</span><span lang="en">Flying</span></th><td><kbd>W</kbd>/<kbd>S</kbd> <span lang="ko">속도</span><span lang="en">speed</span> · <kbd>A</kbd>/<kbd>D</kbd> · <kbd>Space</kbd>/<kbd>Shift</kbd> <span lang="ko">상승·하강</span><span lang="en">up/down</span></td><td><span lang="ko">스틱 · RT 상승 · LT 하강</span><span lang="en">Stick · RT up · LT down</span></td></tr>
-            <tr><th scope="row"><span lang="ko">일시정지 · 소리</span><span lang="en">Pause · Sound</span></th><td><kbd>P</kbd>/<kbd>Esc</kbd> · <kbd>M</kbd> <kbd>B</kbd> <kbd>V</kbd></td><td><kbd>Start</kbd> · <kbd>Back</kbd></td></tr>
+            <tr><th scope="row"><span lang="ko">이동 · 달리기</span><span lang="en">Move · Run</span></th><td><kbd>←↑↓→</kbd> · <kbd>Shift</kbd>; <span lang="ko">우클릭 = 그곳으로</span><span lang="en">right-click = go there</span></td><td><span lang="ko">왼쪽 스틱 (끝까지 = 달리기)</span><span lang="en">Left stick (push fully to run)</span></td></tr>
+            <tr><th scope="row"><span lang="ko">공격 · 구매</span><span lang="en">Attack · Buy</span></th><td><kbd>Z</kbd> / <kbd>Space</kbd> · <span lang="ko">좌클릭</span><span lang="en">left-click</span></td><td><kbd>A</kbd> · <span lang="ko">오른쪽 스틱 조준</span><span lang="en">right stick aims</span></td></tr>
+            <tr><th scope="row"><span lang="ko">차 타기 · 내리기</span><span lang="en">Enter · Exit vehicle</span></th><td><kbd>X</kbd></td><td><kbd>X</kbd></td></tr>
+            <tr><th scope="row"><span lang="ko">무기 바꾸기</span><span lang="en">Switch weapon</span></th><td><kbd>C</kbd> · <span lang="ko">휠</span><span lang="en">wheel</span></td><td><kbd>LB</kbd> / <kbd>RB</kbd></td></tr>
+            <tr><th scope="row"><span lang="ko">운전</span><span lang="en">Driving</span></th><td><kbd>Space</kbd> <span lang="ko">핸드브레이크</span><span lang="en">handbrake</span> · <kbd>V</kbd> <span lang="ko">경적</span><span lang="en">horn</span></td><td><kbd>RT</kbd>/<kbd>LT</kbd> · <kbd>B</kbd> <span lang="ko">핸드브레이크</span><span lang="en">handbrake</span> · <kbd>Y</kbd> <span lang="ko">경적</span><span lang="en">horn</span></td></tr>
+            <tr><th scope="row"><span lang="ko">비행</span><span lang="en">Flying</span></th><td><kbd>A</kbd> <span lang="ko">상승</span><span lang="en">up</span> · <kbd>S</kbd> <span lang="ko">하강</span><span lang="en">down</span></td><td><span lang="ko">스틱 · RT 상승 · LT 하강</span><span lang="en">Stick · RT up · LT down</span></td></tr>
+            <tr><th scope="row"><span lang="ko">역따봉 👎</span><span lang="en">Thumbs-down 👎</span></th><td><kbd>D</kbd></td><td><kbd>B</kbd></td></tr>
+            <tr><th scope="row"><span lang="ko">일시정지 · 소리</span><span lang="en">Pause · Sound</span></th><td><kbd>P</kbd>/<kbd>Esc</kbd> · <kbd>Ctrl</kbd>+<kbd>M</kbd>/<kbd>B</kbd>/<kbd>V</kbd></td><td><kbd>Start</kbd> · <kbd>Back</kbd></td></tr>
           </tbody>
         </table>
         </div>
+        <p class="ctl-note"><span lang="ko">기본은 방향키 배치예요. ⚙️ 설정에서 WASD 배치(<kbd>J</kbd>·<kbd>K</kbd>·<kbd>L</kbd>)로 바꾸거나 키를 직접 바꿀 수 있어요.</span><span lang="en">The default is the arrow-key layout. In ⚙️ settings you can switch to the WASD layout (<kbd>J</kbd>·<kbd>K</kbd>·<kbd>L</kbd>) or remap any key.</span></p>
         <details class="more">
           <summary><span lang="ko">2인 플레이 조작</span><span lang="en">Two-player controls</span></summary>
-          <p><span lang="ko">시작 화면에서 슬롯을 고르고 「둘이 하기」를 고르면, 2P는 컨트롤러 <kbd>A</kbd> 또는 키보드 <kbd>Enter</kbd>로 참가합니다. 게임 중 <kbd>F1</kbd>로 키 안내를 켜고 끌 수 있어요.</span><span lang="en">Pick a slot on the title screen and choose “Play together”; player 2 joins with controller <kbd>A</kbd> or keyboard <kbd>Enter</kbd>. Press <kbd>F1</kbd> in game to toggle the key guide.</span></p>
+          <p><span lang="ko">시작 화면에서 슬롯을 고르고 「둘이 하기」를 고르면, 2P는 컨트롤러 <kbd>A</kbd>(또는 <kbd>Start</kbd>), 키보드 <kbd>Enter</kbd>(방향키쪽)나 <kbd>Space</kbd>(WASD쪽)로 참가합니다. 게임 중 <kbd>F1</kbd>로 키 안내를 켜고 끌 수 있어요.</span><span lang="en">Pick a slot on the title screen and choose “Play together”; player 2 joins with controller <kbd>A</kbd> (or <kbd>Start</kbd>), or keyboard <kbd>Enter</kbd> (arrows side) / <kbd>Space</kbd> (WASD side). Press <kbd>F1</kbd> in game to toggle the key guide.</span></p>
           <ul>
-            <li><span lang="ko">키보드 WASD쪽:</span><span lang="en">Keyboard, WASD side:</span> <kbd>WASD</kbd> · <kbd>Space</kbd> · <kbd>E</kbd> · <kbd>Q</kbd> · <kbd>H</kbd> · <span lang="ko">왼쪽</span><span lang="en">left</span> <kbd>Shift</kbd></li>
-            <li><span lang="ko">키보드 방향키쪽:</span><span lang="en">Keyboard, arrows side:</span> <kbd>←↑↓→</kbd> · <kbd>/</kbd>·<kbd>Enter</kbd> · <kbd>.</kbd> · <kbd>,</kbd> · <kbd>'</kbd> · <span lang="ko">오른쪽</span><span lang="en">right</span> <kbd>Shift</kbd></li>
-            <li><span lang="ko">컨트롤러:</span><span lang="en">Controller:</span> <span lang="ko">L스틱 · A 공격 · X 타기 · LB/RB 무기 · RT/LT 가속·브레이크</span><span lang="en">L-stick · A attack · X vehicle · LB/RB weapon · RT/LT throttle/brake</span></li>
+            <li><span lang="ko">키보드 1P (WASD쪽):</span><span lang="en">Keyboard P1 (WASD side):</span> <kbd>WASD</kbd> · <kbd>G</kbd> <span lang="ko">공격</span><span lang="en">attack</span> · <kbd>H</kbd> <span lang="ko">타기</span><span lang="en">vehicle</span> · <kbd>Y</kbd> <span lang="ko">무기</span><span lang="en">weapon</span> · <kbd>B</kbd> <span lang="ko">경적</span><span lang="en">horn</span> · <span lang="ko">왼쪽</span><span lang="en">left</span> <kbd>Shift</kbd></li>
+            <li><span lang="ko">키보드 2P (방향키쪽):</span><span lang="en">Keyboard P2 (arrows side):</span> <kbd>←↑↓→</kbd> · <kbd>K</kbd>/<kbd>/</kbd>/<kbd>Enter</kbd> <span lang="ko">공격</span><span lang="en">attack</span> · <kbd>L</kbd> <span lang="ko">타기</span><span lang="en">vehicle</span> · <kbd>J</kbd> <span lang="ko">무기</span><span lang="en">weapon</span> · <kbd>I</kbd> <span lang="ko">경적</span><span lang="en">horn</span> · <span lang="ko">오른쪽</span><span lang="en">right</span> <kbd>Shift</kbd></li>
+            <li><span lang="ko">컨트롤러 (한 사람에 하나씩):</span><span lang="en">Controller (one each):</span> <span lang="ko">L스틱 · A 공격/구매 · X 타기 · LB/RB 무기 · Y 경적 · B 역따봉 · RT/LT 가속·브레이크</span><span lang="en">L-stick · A attack/buy · X vehicle · LB/RB weapon · Y horn · B thumbs-down · RT/LT throttle/brake</span></li>
           </ul>
         </details>
         <dl class="meta">
@@ -468,6 +526,7 @@
 </div>
 
 <script src="js/site.js" defer></script>
+<div class="ptr" id="ptr" aria-hidden="true"><span>🥔</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
