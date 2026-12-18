@@ -9,6 +9,7 @@
   var GAMES = {
     ashen:  { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v3/", ko: "재의 구원자", en: "Ashen Savior" },
     amigos: { url: "https://bravopotatojr-star.github.io/amigos-paraiso/", ko: "Amigos Paraíso", en: "Amigos Paraíso" },
+    pdl:    { url: "https://bravopotatojr-star.github.io/project-demon-lord/", ko: "Project Demon Lord (가제)", en: "Project Demon Lord (working title)" },
     v1:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v1/", ko: "재의 구원자 V1 · 프로토타입", en: "Ashen Savior V1 · Prototype" },
     v2:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v2/", ko: "재의 구원자 V2 · 프로토타입", en: "Ashen Savior V2 · Prototype" }
   };
@@ -387,6 +388,8 @@
               ko: "기억을 잃고 재의 제단에서 깨어난 「나」. 결말 A·B·C로 갈리는 픽셀 액션 RPG — 영어 음성·한국어 자막, 게임패드·키보드·터치로 브라우저에서 바로", en: "Wake on an altar of ash with no memory. A pixel action RPG with endings A, B and C — English voice, Korean subtitles; gamepad, keyboard or touch, right in your browser" },
     amigos: { url: GAMES.amigos.url, title: "Amigos Paraíso",
               ko: "둘이 한 화면에서 같이 하는 2인 로컬 협동 도시 액션! 컨트롤러 2개나 키보드 하나로, 브라우저에서 바로 플레이", en: "Two-player local co-op city action on one split screen — two controllers or one keyboard, right in your browser" },
+    pdl:    { url: GAMES.pdl.url, title: "Project Demon Lord (가제)",
+              ko: "마왕이 되어 밤엔 던전을 꾸미고 낮엔 몰려오는 용사들을 막는 던전 디펜스 — 브라우저에서 바로 플레이", en: "Be the Demon Lord: build your dungeon by night, hold off the heroes by day — play in the browser" },
     // prototypes have no preview card of their own, so share them through the site (Gamjas card + opens the player)
     v1:     { url: SITE + "#play-v1", title: "재의 구원자 V1 · Prototype",
               ko: "재의 구원자를 처음 만들어 본 2D 시제품 (결말 A·B·C, 영어 음성) — Gamjas에서 바로 플레이", en: "The first 2D prototype of Ashen Savior (endings A, B, C; English voice) — play it on Gamjas" },
