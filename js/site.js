@@ -205,12 +205,13 @@
      Touch or narrow screens: the bar shows for 2 s after a game opens, then slides up so the
      game fills the screen. It returns when the game posts {gamjas:'pause'} and leaves again on
      {gamjas:'resume'}. A swipe down from the top edge or a tap on the grab handle shows it for
-     4 s (works for games that send nothing, e.g. V1/V2). PC: the bar always stays. */
+     4 s (works for games that send nothing, e.g. V1/V2). All screens now (PC too): on PC the bar also
+     returns while the mouse is at the top edge or over the bar. */
   var bar = player.querySelector(".player-bar");
   var grab = document.getElementById("playerGrab");
   var narrow = window.matchMedia("(max-width: 760px)");
   var barTimer = 0, gamePaused = false, auto = false;
-  function wantsAuto() { return touchOnly.matches || narrow.matches; }
+  function wantsAuto() { return true; }   // every game, every screen: the bar slides away so the game fills the screen
   function barShow(ms) {
     clearTimeout(barTimer);
     player.classList.remove("bar-off");
@@ -243,6 +244,10 @@
   bar.addEventListener("focusin", function () { barShow(0); });
   bar.addEventListener("focusout", function () { if (auto && !gamePaused) barTimer = setTimeout(barHide, 4000); });
   bar.addEventListener("pointerdown", function () { if (auto && !gamePaused) barShow(4000); });
+  // PC: mouse at the top edge shows the bar; it stays while hovered and leaves 1.5 s after the mouse does
+  grab.parentNode.addEventListener("mouseenter", function () { if (auto) barShow(3000); });
+  bar.addEventListener("mouseenter", function () { clearTimeout(barTimer); });
+  bar.addEventListener("mouseleave", function () { if (auto && !gamePaused) barTimer = setTimeout(barHide, 1500); });
 
   // install links: on Pages open the game by same-origin path (its own app scope), keep ?install=1
   document.querySelectorAll("[data-install]").forEach(function (a) { a.href = gameUrl(a.href); });
