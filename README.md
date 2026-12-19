@@ -14,6 +14,7 @@ Every game is playable right on the page.
 
 | 게임 | 상태 | 기기 | 플레이 | 저장소 |
 |---|---|---|---|---|
+| 감자 패밀리 · POTATO FAMILY (Director: Big Potato) | 개발 중 / In development | PC · Mobile | [gamja-family](https://bravopotatojr-star.github.io/gamja-family/) | [gamja-family](https://github.com/bravopotatojr-star/gamja-family) |
 | 재의 구원자 · ASHEN SAVIOR | 정식 출시 / Released | PC · Mobile | [game_v3](https://bravopotatojr-star.github.io/ashen-savior/game_v3/) | [ashen-savior](https://github.com/bravopotatojr-star/ashen-savior) |
 | AMIGOS PARAÍSO | 정식 출시 / Released | PC · Mobile | [amigos-paraiso](https://bravopotatojr-star.github.io/amigos-paraiso/) | [amigos-paraiso](https://github.com/bravopotatojr-star/amigos-paraiso) |
 | Project Demon Lord (가제) | 개발 중 / In development | PC · Mobile | [project-demon-lord](https://bravopotatojr-star.github.io/project-demon-lord/) | [project-demon-lord](https://github.com/bravopotatojr-star/project-demon-lord) |
