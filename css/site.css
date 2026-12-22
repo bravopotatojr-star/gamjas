@@ -538,3 +538,86 @@ html { scroll-padding-top: 72px; }
 .ctl.ctl-sm td, .ctl.ctl-sm th { overflow-wrap: anywhere; }
 @media (max-width: 420px) { .ctl-more { padding: 0 8px; } .ctl.ctl-sm th, .ctl.ctl-sm td { padding: 6px 4px; } }
 .ctl.ctl-sm thead th { overflow-wrap: normal; letter-spacing: .06em; font-size: .68rem; }
+
+/* ==========================================================================
+   Bright theme (2026-12, the user: "too dark — mostly middle schoolers will see it").
+   Cream paper page, white cards, dark-brown ink; the hero is a warm sunrise orange.
+   The header, footer, in-page player, toast and badges stay dark so the cream logo reads.
+   ========================================================================== */
+:root {
+  --ink: #fbf4e2; --ink-2: #fffaf0; --ink-3: #ffffff;
+  --line: rgba(80, 50, 20, .16);
+  --hanji: #2b2016; --hanji-2: #4d3f30; --muted: #7b6a54;
+  --ember: #e0650c; --ember-hi: #c2520a; --potato: #b9772a;
+}
+/* dark islands keep the original palette */
+.top, .foot, .player, .toast, .ptr, .badge, .skip {
+  --ink: #1d140c; --ink-2: #251a10; --ink-3: #2e2115;
+  --line: rgba(236, 224, 196, .16);
+  --hanji: #f3e8cf; --hanji-2: #dccfb2; --muted: #b9ab90;
+  --ember: #ff8a2a; --ember-hi: #ffb067;
+  color: var(--hanji);
+}
+body::before { opacity: .045; mix-blend-mode: multiply; }
+a { text-decoration-color: rgba(224, 101, 12, .55); }
+::selection { color: #fff; }
+
+/* header: clear over the hero, dark-brown bar once scrolled */
+.top.solid { background: rgba(29, 20, 12, .93); }
+.top a, .top .nav a { color: var(--hanji); }
+
+/* hero: sunrise */
+.hero {
+  --hanji: #fff9ea; --hanji-2: #fff3da; --muted: #ffe9c8; --line: rgba(255, 255, 255, .5);
+  --ember: #fff6e0; --ember-hi: #ffffff;
+  color: var(--hanji);
+  background:
+    radial-gradient(70% 55% at 50% 40%, rgba(255, 236, 170, .55), transparent 70%),
+    linear-gradient(180deg, #ffb44d 0%, #ff922e 48%, #f0701c 100%);
+}
+.hero .wordmark img { filter: drop-shadow(0 10px 28px rgba(140, 50, 0, .38)); }
+.hero .statement { text-shadow: 0 1px 10px rgba(150, 60, 0, .28); }
+.hero .hero-sub, .hero .kicker, .hero .intro-hint { text-shadow: 0 1px 8px rgba(150, 60, 0, .25); }
+.hero .btn-ember { background: #fff6e0; color: #6a2f00; box-shadow: 0 10px 26px -12px rgba(120, 40, 0, .6); }
+.hero .btn-ember:hover { background: #ffffff; color: #6a2f00; box-shadow: 0 14px 30px -12px rgba(120, 40, 0, .7); }
+.hero .btn-ghost { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .6); color: #fff9ea; }
+.hero .btn-ghost:hover { background: rgba(255, 255, 255, .26); border-color: #fff; color: #fff; }
+.hero .scroll-cue { border-color: rgba(255, 255, 255, .7); }
+.hero .scroll-cue span { background: #fff; }
+.wordmark::after { background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 240, 190, .2) 55%, transparent 75%); }
+
+/* buttons on the light page */
+.btn-ember { color: #fff; box-shadow: 0 8px 22px -12px rgba(224, 101, 12, .8); }
+.btn-ember:hover { color: #fff; box-shadow: 0 12px 28px -10px rgba(224, 101, 12, .7); }
+.btn-ghost { background: #fff; border-color: rgba(80, 50, 20, .22); }
+.btn-ghost:hover { border-color: rgba(80, 50, 20, .5); }
+.btn-line:hover { background: rgba(224, 101, 12, .09); }
+.btn-off { border-color: rgba(80, 50, 20, .3); }
+.pclose { color: #160b02; }
+
+/* sections */
+.games { background: linear-gradient(#fbf4e2, #fff7e6); }
+.card { box-shadow: 0 14px 36px -24px rgba(90, 50, 10, .45); }
+.card:hover { border-color: rgba(224, 101, 12, .5); box-shadow: 0 26px 56px -28px rgba(224, 101, 12, .5); }
+.card-media::after { background: linear-gradient(180deg, transparent 62%, rgba(255, 255, 255, .96)); }
+.feat li::before { box-shadow: 0 0 8px rgba(224, 101, 12, .45); }
+.ctl thead th { background: rgba(80, 50, 20, .05); }
+.note.warn { background: rgba(224, 101, 12, .08); }
+.plat > span:not(.plat-note) { background: rgba(80, 50, 20, .05); }
+.cr-list li::before { border-bottom-color: rgba(80, 50, 20, .28); }
+.detail-ashen { background: radial-gradient(80% 60% at 0% 0%, rgba(255, 160, 60, .16), transparent 60%), var(--ink); }
+.detail-amigos { background: radial-gradient(80% 60% at 100% 0%, rgba(255, 190, 90, .2), transparent 60%), var(--ink-2); }
+.about { background: radial-gradient(70% 60% at 50% 100%, rgba(255, 160, 60, .18), transparent 70%), var(--ink-2); }
+.dev-row, .more, .table-wrap, .label-card { background: #fff; }
+/* the Genius 숯 signature is light ink on transparent: darken it on the light page */
+.card .prod img, .meta .prod-dd img { filter: brightness(0) opacity(.78); }
+.foot { background: var(--ink); }
+/* header tools while the header is clear over the orange hero */
+.top:not(.solid) .snd, .top:not(.solid) .lang, .top:not(.solid) .share-top { color: #fff; border-color: rgba(255, 255, 255, .65); }
+.top:not(.solid) .lang span { color: rgba(255, 255, 255, .75); }
+html[data-lang="ko"] .top:not(.solid) .lang-ko, html[data-lang="en"] .top:not(.solid) .lang-en { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.top:not(.solid) .nav a { text-shadow: 0 1px 6px rgba(140, 50, 0, .35); }
+.top:not(.solid) .nav a::after { background: #fff; }
+.hero .wordmark img { filter: drop-shadow(0 6px 0 rgba(170, 70, 0, .28)) drop-shadow(0 14px 30px rgba(140, 50, 0, .4)); }
+/* the label logo is cream brushwork: keep its own dark card */
+.label-card { --ink: #1d140c; --line: rgba(236, 224, 196, .16); --muted: #b9ab90; background: #1d140c; }
