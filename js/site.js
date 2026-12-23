@@ -422,8 +422,8 @@
     });
   }
   function copyLink(url) {
-    copyText(url).then(function () { toast(lang() === "ko" ? "🔗 링크 복사됨" : "🔗 Link copied"); },
-      function () { toast((lang() === "ko" ? "🔗 이 주소를 복사하세요: " : "🔗 Copy this link: ") + url); });
+    copyText(url).then(function () { toast(lang() === "ko" ? "링크 복사됨" : "Link copied"); },
+      function () { toast((lang() === "ko" ? "이 주소를 복사하세요: " : "Copy this link: ") + url); });
   }
   function share(id) {
     var s = SHARE[id]; if (!s) return;
