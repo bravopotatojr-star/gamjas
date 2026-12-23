@@ -11,6 +11,7 @@
     amigos: { url: "https://bravopotatojr-star.github.io/amigos-paraiso/", ko: "Amigos Paraíso", en: "Amigos Paraíso" },
     family: { url: "https://bravopotatojr-star.github.io/gamja-family/", ko: "감자 패밀리", en: "Potato Family" },
     pdl:    { url: "https://bravopotatojr-star.github.io/project-demon-lord/", ko: "Project Demon Lord (가제)", en: "Project Demon Lord (working title)" },
+    words:  { url: "https://bravopotatojr-star.github.io/word-survivor/", ko: "Word Survivor", en: "Word Survivor" },
     v1:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v1/", ko: "재의 구원자 V1 · 프로토타입", en: "Ashen Savior V1 · Prototype" },
     v2:     { url: "https://bravopotatojr-star.github.io/ashen-savior/game_v2/", ko: "재의 구원자 V2 · 프로토타입", en: "Ashen Savior V2 · Prototype" }
   };
@@ -398,6 +399,8 @@
               ko: "그림 속으로 여행을 떠난 식구를 찾아라! 아빠, 엄마, 아들 감자가 명화를 누비는 한 화면 액션 — 혼자서도 둘이서도, 브라우저에서 바로", en: "One of the potato family got pulled into a painting! Single-screen action through famous paintings for one or two players — right in your browser" },
     pdl:    { url: GAMES.pdl.url, title: "Project Demon Lord (가제)",
               ko: "마왕이 되어 밤엔 던전을 꾸미고 낮엔 몰려오는 용사들을 막는 던전 디펜스 — 브라우저에서 바로 플레이", en: "Be the Demon Lord: build your dungeon by night, hold off the heroes by day — play in the browser" },
+    words:  { url: GAMES.words.url, title: "Word Survivor",
+              ko: "몰려오는 괴물 떼를 5분 동안 버텨라! 영단어를 맞혀 강해지고 필살 주문을 터뜨리는 서바이벌 액션 — 브라우저에서 바로", en: "Survive five minutes of monsters — answer English words to power up and fire your spells. Survival action, right in your browser" },
     // prototypes have no preview card of their own, so share them through the site (Gamjas card + opens the player)
     v1:     { url: SITE + "#play-v1", title: "재의 구원자 V1 · Prototype",
               ko: "재의 구원자를 처음 만들어 본 2D 시제품 (결말 A·B·C, 영어 음성) — Gamjas에서 바로 플레이", en: "The first 2D prototype of Ashen Savior (endings A, B, C; English voice) — play it on Gamjas" },

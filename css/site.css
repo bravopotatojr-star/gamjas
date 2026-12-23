@@ -331,6 +331,7 @@ section { position: relative; }
 /* prototypes: quieter, ink only */
 .dev-head { margin: 72px 0 22px; font: 700 1.15rem/1.4 var(--serif); letter-spacing: .04em; color: var(--ink); display: grid; gap: 4px; }
 .dev-head small { font-weight: 400; color: var(--ink-3); font-size: .95rem; letter-spacing: 0; }
+.cards-edu { margin-bottom: 8px; }   /* the learning-games branch sits between the main games and the prototypes */
 .cards-dev { grid-template-columns: repeat(2, minmax(0, 380px)); gap: 24px; }
 .card-dev .ctl-more { background: transparent; border-color: var(--line); }
 .card-dev { background: transparent; box-shadow: none; }
