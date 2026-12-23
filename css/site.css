@@ -545,7 +545,7 @@ html { scroll-padding-top: 72px; }
    The header, footer, in-page player, toast and badges stay dark so the cream logo reads.
    ========================================================================== */
 :root {
-  --ink: #fbf4e2; --ink-2: #fffaf0; --ink-3: #ffffff;
+  --ink: #f4f5f7; --ink-2: #fafbfc; --ink-3: #ffffff;
   --line: rgba(80, 50, 20, .16);
   --hanji: #2b2016; --hanji-2: #4d3f30; --muted: #7b6a54;
   --ember: #e0650c; --ember-hi: #c2520a; --potato: #b9772a;
@@ -568,23 +568,23 @@ a { text-decoration-color: rgba(224, 101, 12, .55); }
 
 /* hero: sunrise */
 .hero {
-  --hanji: #fff9ea; --hanji-2: #fff3da; --muted: #ffe9c8; --line: rgba(255, 255, 255, .5);
-  --ember: #fff6e0; --ember-hi: #ffffff;
+  --hanji: #ffffff; --hanji-2: #fff4f0; --muted: #ffe6de; --line: rgba(255, 255, 255, .5);
+  --ember: #ffffff; --ember-hi: #ffffff;
   color: var(--hanji);
   background:
-    radial-gradient(70% 55% at 50% 40%, rgba(255, 236, 170, .55), transparent 70%),
-    linear-gradient(180deg, #ffb44d 0%, #ff922e 48%, #f0701c 100%);
+    radial-gradient(70% 55% at 50% 40%, rgba(255, 255, 255, .28), transparent 70%),
+    linear-gradient(180deg, #ff8f66 0%, #f4653f 50%, #dd4a2c 100%);
 }
 .hero .wordmark img { filter: drop-shadow(0 10px 28px rgba(140, 50, 0, .38)); }
 .hero .statement { text-shadow: 0 1px 10px rgba(150, 60, 0, .28); }
 .hero .hero-sub, .hero .kicker, .hero .intro-hint { text-shadow: 0 1px 8px rgba(150, 60, 0, .25); }
-.hero .btn-ember { background: #fff6e0; color: #6a2f00; box-shadow: 0 10px 26px -12px rgba(120, 40, 0, .6); }
+.hero .btn-ember { background: #ffffff; color: #7a2410; box-shadow: 0 10px 26px -12px rgba(120, 40, 0, .6); }
 .hero .btn-ember:hover { background: #ffffff; color: #6a2f00; box-shadow: 0 14px 30px -12px rgba(120, 40, 0, .7); }
-.hero .btn-ghost { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .6); color: #fff9ea; }
+.hero .btn-ghost { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .6); color: #ffffff; }
 .hero .btn-ghost:hover { background: rgba(255, 255, 255, .26); border-color: #fff; color: #fff; }
 .hero .scroll-cue { border-color: rgba(255, 255, 255, .7); }
 .hero .scroll-cue span { background: #fff; }
-.wordmark::after { background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 240, 190, .2) 55%, transparent 75%); }
+.wordmark::after { background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 255, 255, .18) 55%, transparent 75%); }
 
 /* buttons on the light page */
 .btn-ember { color: #fff; box-shadow: 0 8px 22px -12px rgba(224, 101, 12, .8); }
@@ -596,7 +596,7 @@ a { text-decoration-color: rgba(224, 101, 12, .55); }
 .pclose { color: #160b02; }
 
 /* sections */
-.games { background: linear-gradient(#fbf4e2, #fff7e6); }
+.games { background: linear-gradient(#f4f5f7, #fafbfc); }
 .card { box-shadow: 0 14px 36px -24px rgba(90, 50, 10, .45); }
 .card:hover { border-color: rgba(224, 101, 12, .5); box-shadow: 0 26px 56px -28px rgba(224, 101, 12, .5); }
 .card-media::after { background: linear-gradient(180deg, transparent 62%, rgba(255, 255, 255, .96)); }
@@ -605,9 +605,9 @@ a { text-decoration-color: rgba(224, 101, 12, .55); }
 .note.warn { background: rgba(224, 101, 12, .08); }
 .plat > span:not(.plat-note) { background: rgba(80, 50, 20, .05); }
 .cr-list li::before { border-bottom-color: rgba(80, 50, 20, .28); }
-.detail-ashen { background: radial-gradient(80% 60% at 0% 0%, rgba(255, 160, 60, .16), transparent 60%), var(--ink); }
-.detail-amigos { background: radial-gradient(80% 60% at 100% 0%, rgba(255, 190, 90, .2), transparent 60%), var(--ink-2); }
-.about { background: radial-gradient(70% 60% at 50% 100%, rgba(255, 160, 60, .18), transparent 70%), var(--ink-2); }
+.detail-ashen { background: radial-gradient(80% 60% at 0% 0%, rgba(255, 120, 80, .08), transparent 60%), var(--ink); }
+.detail-amigos { background: radial-gradient(80% 60% at 100% 0%, rgba(255, 120, 80, .08), transparent 60%), var(--ink-2); }
+.about { background: radial-gradient(70% 60% at 50% 100%, rgba(255, 120, 80, .08), transparent 70%), var(--ink-2); }
 .dev-row, .more, .table-wrap, .label-card { background: #fff; }
 /* the Genius 숯 signature is light ink on transparent: darken it on the light page */
 .card .prod img, .meta .prod-dd img { filter: brightness(0) opacity(.78); }
