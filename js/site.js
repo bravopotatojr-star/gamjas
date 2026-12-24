@@ -400,7 +400,7 @@
     pdl:    { url: GAMES.pdl.url, title: "Project Demon Lord (가제)",
               ko: "마왕이 되어 밤엔 던전을 꾸미고 낮엔 몰려오는 용사들을 막는 던전 디펜스 — 브라우저에서 바로 플레이", en: "Be the Demon Lord: build your dungeon by night, hold off the heroes by day — play in the browser" },
     words:  { url: GAMES.words.url, title: "Word Survivor",
-              ko: "몰려오는 괴물 떼를 5분 동안 버텨라! 영단어를 맞혀 강해지고 필살 주문을 터뜨리는 서바이벌 액션 — 브라우저에서 바로", en: "Survive five minutes of monsters — answer English words to power up and fire your spells. Survival action, right in your browser" },
+              ko: "몰려오는 괴물 떼를 6분 동안 버텨라! 영단어를 맞혀 강해지고 필살 주문을 터뜨리는 서바이벌 액션 — 브라우저에서 바로", en: "Survive six minutes of monsters — answer English words to power up and fire your spells. Survival action, right in your browser" },
     // prototypes have no preview card of their own, so share them through the site (Gamjas card + opens the player)
     v1:     { url: SITE + "#play-v1", title: "재의 구원자 V1 · Prototype",
               ko: "재의 구원자를 처음 만들어 본 2D 시제품 (결말 A·B·C, 영어 음성) — Gamjas에서 바로 플레이", en: "The first 2D prototype of Ashen Savior (endings A, B, C; English voice) — play it on Gamjas" },
