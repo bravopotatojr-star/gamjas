@@ -19,6 +19,7 @@ Every game is playable right on the page.
 | AMIGOS PARAÍSO | 정식 출시 / Released | PC · Mobile | [amigos-paraiso](https://bravopotatojr-star.github.io/amigos-paraiso/) | [amigos-paraiso](https://github.com/bravopotatojr-star/amigos-paraiso) |
 | Project Demon Lord (가제) | 개발 중 / In development | PC · Mobile | [project-demon-lord](https://bravopotatojr-star.github.io/project-demon-lord/) | [project-demon-lord](https://github.com/bravopotatojr-star/project-demon-lord) |
 | WORD SURVIVOR (교육용 / Learning) | 개발 중 / In development | PC · Mobile | [word-survivor](https://bravopotatojr-star.github.io/word-survivor/) | [word-survivor](https://github.com/bravopotatojr-star/word-survivor) |
+| PIRATE MATH (교육용 / Learning) | 개발 중 / In development | PC · Mobile · Gamepad | [pirate-math](https://bravopotatojr-star.github.io/pirate-math/) | [pirate-math](https://github.com/bravopotatojr-star/pirate-math) |
 | 재의 구원자 V1 (2D) | 프로토타입 / Prototype (frozen) | PC · Mobile | [game_v1](https://bravopotatojr-star.github.io/ashen-savior/game_v1/) | ashen-savior |
 | 재의 구원자 V2 (3D) | 프로토타입 / Prototype (frozen) | PC · Mobile | [game_v2](https://bravopotatojr-star.github.io/ashen-savior/game_v2/) | ashen-savior |
 
