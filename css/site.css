@@ -136,6 +136,10 @@ html[data-lang="ko"] .lang-ko, html[data-lang="en"] .lang-en { color: var(--seal
 .btn.share svg { width: 17px; height: 17px; flex: none; }
 .tri { width: 0; height: 0; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 
+/* ---------- newest game mark on a hero tile ---------- */
+.hg-new { position: relative; }
+.hg-new em { position: absolute; top: 8px; left: 8px; padding: 3px 9px; background: #b0261d; color: #fff; font-style: normal; font-weight: 700; font-size: .85rem; line-height: 1.4; }
+
 /* ---------- hero: a painting with room to breathe ---------- */
 .hero {
   position: relative; overflow: hidden; text-align: left;
@@ -204,7 +208,7 @@ html[data-lang="en"] .statement { writing-mode: horizontal-tb; max-width: 11em; 
 .hero-sub b { color: var(--ink); font-weight: 800; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
 /* the four games, hung like small paintings */
-.hero-games { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; width: 100%; max-width: 860px; margin-top: 30px; }
+.hero-games { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; width: 100%; max-width: 1060px; margin-top: 30px; }
 .hg {
   display: grid; gap: 8px; padding: 8px 8px 9px; text-decoration: none; text-align: left;
   background: var(--paper-hi); border: 1px solid var(--line-2); border-radius: 2px;
@@ -235,6 +239,7 @@ html[data-lang="en"] .statement { writing-mode: horizontal-tb; max-width: 11em; 
   .hero-cta .btn-ghost { display: none; }
   .hero-cta .btn { flex: 1; }
   .hero-games { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+  .hg-new { grid-column: 1 / -1; }   /* the newest game gets the full row on phones */
   .hg { padding: 6px 6px 7px; gap: 6px; }
   .hg > span { font-size: .84rem; }
 }
