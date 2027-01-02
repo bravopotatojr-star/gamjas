@@ -157,7 +157,7 @@
     frame = document.createElement("iframe");
     frame.src = gameUrl(g.url);
     frame.title = g[lang()];
-    frame.setAttribute("allow", "autoplay; fullscreen; gamepad");
+    frame.setAttribute("allow", "autoplay; fullscreen; gamepad" + (id === "nightfishing" ? "; microphone; local-network-access; local-network" : ""));
     frame.addEventListener("load", function () {
       loading.hidden = true;
       focusGame();
